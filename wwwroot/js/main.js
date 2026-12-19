@@ -1,5 +1,10 @@
 document.getElementById('language-selector').addEventListener('change', function() {
     const selectedLang = this.value;
+    document.querySelectorAll('[data-lang="shutdown-guide"]').forEach(link => {
+        link.href = selectedLang === 'hu'
+            ? 'https://medium.com/@molnardavid84/bez%C3%A1r-a-ginger-wallet-mi-lesz-a-bitcoinommal-6f6653ed7830'
+            : 'https://medium.com/@molnardavid84/ginger-wallet-is-shutting-down-what-happens-to-my-bitcoin-0de42c5d832b';
+    });
     localStorage.setItem('selectedLang', selectedLang);
     const langFile = `../langs/${selectedLang}.json`;
 
